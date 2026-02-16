@@ -1,0 +1,5 @@
+/* App-specific styles can go here, but using index.css for globals is preferred */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
