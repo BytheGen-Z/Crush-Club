@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Check } from 'lucide-react';
 
 const Modal = ({ isOpen, onClose, initialMode = 'signup' }) => {
+<<<<<<< HEAD
     const [mode, setMode] = useState(initialMode);
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
@@ -57,6 +58,12 @@ const Modal = ({ isOpen, onClose, initialMode = 'signup' }) => {
         }
     };
 
+=======
+    const [mode, setMode] = useState(initialMode); // 'login' or 'signup'
+
+    if (!isOpen) return null;
+
+>>>>>>> 7408942784675771d5998cb7b3ddce5ed26da0a5
     return (
         <div style={{
             position: 'fixed',
@@ -91,6 +98,7 @@ const Modal = ({ isOpen, onClose, initialMode = 'signup' }) => {
                     cursor: 'pointer'
                 }}><X /></button>
 
+<<<<<<< HEAD
                 {success ? (
                     <div style={{ textAlign: 'center', padding: '40px 20px' }}>
                         <div style={{
@@ -176,6 +184,54 @@ const Modal = ({ isOpen, onClose, initialMode = 'signup' }) => {
                             </p>
                         </form>
                     </>
+=======
+                <h2 style={{ textAlign: 'center', marginBottom: '20px', color: 'var(--color-primary)' }}>
+                    {mode === 'signup' ? 'Join the Club' : 'Welcome Back'}
+                </h2>
+
+                {mode === 'signup' ? (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                        <input type="text" placeholder="Full Name" style={inputStyle} />
+                        <input type="email" placeholder="Email Address" style={inputStyle} />
+                        <input type="password" placeholder="Password" style={inputStyle} />
+
+                        <div style={{ display: 'flex', gap: '10px' }}>
+                            <select style={{ ...inputStyle, flex: 1 }}>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="non-binary">Non-binary</option>
+                            </select>
+                            <select style={{ ...inputStyle, flex: 1 }}>
+                                <option value="">Age</option>
+                                <option value="18-24">18-24</option>
+                                <option value="25-30">25-30</option>
+                                <option value="30+">30+</option>
+                            </select>
+                        </div>
+
+                        <button className="btn btn-primary" style={{ width: '100%', marginTop: '10px' }}>
+                            Create Account
+                        </button>
+
+                        <p style={{ textAlign: 'center', fontSize: '0.9rem', color: '#666', marginTop: '10px' }}>
+                            Already have an account? <span style={linkStyle} onClick={() => setMode('login')}>Log In</span>
+                        </p>
+                    </div>
+                ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                        <input type="email" placeholder="Email Address" style={inputStyle} />
+                        <input type="password" placeholder="Password" style={inputStyle} />
+
+                        <button className="btn btn-primary" style={{ width: '100%', marginTop: '10px' }}>
+                            Log In
+                        </button>
+
+                        <p style={{ textAlign: 'center', fontSize: '0.9rem', color: '#666', marginTop: '10px' }}>
+                            Don't have an account? <span style={linkStyle} onClick={() => setMode('signup')}>Sign Up</span>
+                        </p>
+                    </div>
+>>>>>>> 7408942784675771d5998cb7b3ddce5ed26da0a5
                 )}
             </div>
         </div>
